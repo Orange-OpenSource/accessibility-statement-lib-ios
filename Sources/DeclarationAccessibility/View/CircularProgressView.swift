@@ -16,6 +16,8 @@ struct CircularProgressView: View {
     var statement: Statement
     var theme: OUDSTheme
 
+    @Environment(\.isEnabled) private var isEnabled
+
     /// Target visual size of the indicator, larger than OUDS's fixed native size (see `Self.nativeIndicatorSize`)
     private static let indicatorSize: CGFloat = 200
     /// Fixed internal size of `OUDSCircularProgressIndicator`, used as the base for `scaleEffect`
@@ -26,17 +28,18 @@ struct CircularProgressView: View {
             OUDSCircularProgressIndicator(progress: Double(min(statement.conformityAverage, 1.0)), status: .accent)
                 .scaleEffect(Self.indicatorSize / Self.nativeIndicatorSize)
                 .frame(width: Self.indicatorSize, height: Self.indicatorSize)
-                .overlay {
-                    OUDSBody(text: NSLocalizedString(
+                .overlay(alignment: .center) {
+                    Text(NSLocalizedString(
                         "average_title_label",
                         tableName: nil,
                         bundle: .module,
                         value: "",
                         comment: "")
-                        .replacingOccurrences(of: "@", with: statement.conformityAverageDisplay),
-                    size: .large,
-                    weight: .default)
+                        .replacingOccurrences(of: "@", with: statement.conformityAverageDisplay))
+                        .bodyDefaultLarge(theme)
+                        .foregroundColor(isEnabled ? theme.colors.contentDefault : theme.colors.contentDisabled)
                         .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
                         .accessibilityHidden(true)
                 }
 

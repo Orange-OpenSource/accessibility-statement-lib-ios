@@ -9,5 +9,10 @@
 
 set -euo pipefail
 
-syft . -o spdx-json > ../SBOM.json
+syft .. --source-name accessibility-statement-lib-ios \
+    --exclude '**/.build/**' \
+    --exclude '**/.git/**' \
+    --exclude '**/.swiftpm/**' \
+    --exclude '**/SBOM.json' \
+    -o spdx-json > ../SBOM.json
 grype sbom:../SBOM.json --fail-on negligible

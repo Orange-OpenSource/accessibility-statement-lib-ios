@@ -121,7 +121,7 @@ public struct StatementView: View {
     // MARK: Initializers (supported)
 
     /// Defines the view for the accessibility statement using a local HTML file for details.
-    /// If the detailed HTML page must be loaded externaly, prefer instead ``init(xmlFile:remoteUrl:useWebView:theme)``.
+    /// If the detailed HTML page must be loaded externaly, prefer instead ``init(xmlFile:remoteUrl:useWebView:theme:)``.
     ///
     /// - Parameters:
     ///    - xmlFile: The name of the accessibilty statement XML file to process, must be local in app bundle
