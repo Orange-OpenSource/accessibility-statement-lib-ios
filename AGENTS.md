@@ -70,8 +70,8 @@ The source code is formatted for Swift 5.7. Configuration of formater is in `.sw
 
 ## Development requirements
 
-- Minimum Swift 5.7
-- Xcode 26.2 or later 
+- Swift 6.3 or later toolchain (required by OUDS 4.0.0); this package retains its Swift 5 language mode
+- Xcode 27.1 recommended, matching OUDS's development environment
 - Minimum deployment: iOS 15.0, iPad0S 15.0
 - Apple Developer account for device testing
 

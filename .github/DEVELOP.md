@@ -18,7 +18,8 @@
 
 > [!IMPORTANT]
 > You must have an iOS-ready environment to contribute to the project or at least build it.
-> Thus macOS is mandatory and Xcode 26.
+> Thus macOS is mandatory, with a Swift 6.3 or later toolchain to build OUDS 4.0.0.
+> Xcode 27.1 is recommended, matching OUDS's development environment. The minimum deployment target remains iOS / iPadOS 15.0.
 
 > [!IMPORTANT]
 > You should check wether or not you have the tools in use in the project like Fastlane, SwiftLint, SwiftFormat, etc.
